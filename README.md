@@ -10,6 +10,15 @@ The project was developed using Python, Streamlit, Plotly, Pandas, NumPy, Matplo
 
 ---
 
+## Live Application
+
+The project is deployed and accessible online using Streamlit Cloud.
+
+🔗 Live Dashboard:
+https://billing-and-transaction-analytics-system.streamlit.app/
+
+---
+
 # Project Objectives
 
 The major objectives of the project include:
