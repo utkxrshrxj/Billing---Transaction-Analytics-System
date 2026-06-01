@@ -128,7 +128,7 @@ def generate_pdf_report(kpi_rev, kpi_qty, kpi_cust, kpi_skus,
     story = []
 
     title_style = ParagraphStyle('Title', parent=styles['Title'],
-                                  fontSize=20, textColor=rl_colors.HexColor('#00ADB5'),
+                                  fontSize=20, textColor=rl_colors.HexColor('#8CC0EB'),
                                   spaceAfter=6, alignment=TA_CENTER)
     story.append(Paragraph('Billing & Transaction Analytics', title_style))
     story.append(Paragraph('Executive Summary Report', styles['Normal']))
@@ -140,7 +140,7 @@ def generate_pdf_report(kpi_rev, kpi_qty, kpi_cust, kpi_skus,
         dr_text = "Period: Full Dataset"
     story.append(Paragraph(dr_text, styles['Normal']))
     story.append(Spacer(1, 0.5*cm))
-    story.append(HRFlowable(width='100%', thickness=1, color=rl_colors.HexColor('#00ADB5')))
+    story.append(HRFlowable(width='100%', thickness=1, color=rl_colors.HexColor('#8CC0EB')))
     story.append(Spacer(1, 0.5*cm))
 
     story.append(Paragraph('Key Performance Indicators', styles['Heading2']))
@@ -153,7 +153,7 @@ def generate_pdf_report(kpi_rev, kpi_qty, kpi_cust, kpi_skus,
     ]
     kpi_table = Table(kpi_data, colWidths=[8*cm, 8*cm])
     kpi_table.setStyle(TableStyle([
-        ('BACKGROUND', (0, 0), (-1, 0), rl_colors.HexColor('#00ADB5')),
+        ('BACKGROUND', (0, 0), (-1, 0), rl_colors.HexColor('#8CC0EB')),
         ('TEXTCOLOR', (0, 0), (-1, 0), rl_colors.white),
         ('FONTNAME', (0, 0), (-1, 0), 'Helvetica-Bold'),
         ('ROWBACKGROUNDS', (0, 1), (-1, -1), [rl_colors.HexColor('#f5f5f5'), rl_colors.white]),
@@ -171,7 +171,7 @@ def generate_pdf_report(kpi_rev, kpi_qty, kpi_cust, kpi_skus,
     ]
     sku_table = Table(sku_data, colWidths=[4*cm, 5*cm, 3*cm, 4*cm])
     sku_table.setStyle(TableStyle([
-        ('BACKGROUND', (0, 0), (-1, 0), rl_colors.HexColor('#222831')),
+        ('BACKGROUND', (0, 0), (-1, 0), rl_colors.HexColor('#FFFFFF')),
         ('TEXTCOLOR', (0, 0), (-1, 0), rl_colors.white),
         ('FONTNAME', (0, 0), (-1, 0), 'Helvetica-Bold'),
         ('ROWBACKGROUNDS', (0, 1), (-1, -1), [rl_colors.HexColor('#f5f5f5'), rl_colors.white]),
@@ -189,7 +189,7 @@ def generate_pdf_report(kpi_rev, kpi_qty, kpi_cust, kpi_skus,
     ]
     cust_table = Table(cust_data, colWidths=[4*cm, 5*cm, 3*cm, 4*cm])
     cust_table.setStyle(TableStyle([
-        ('BACKGROUND', (0, 0), (-1, 0), rl_colors.HexColor('#222831')),
+        ('BACKGROUND', (0, 0), (-1, 0), rl_colors.HexColor('#FFFFFF')),
         ('TEXTCOLOR', (0, 0), (-1, 0), rl_colors.white),
         ('FONTNAME', (0, 0), (-1, 0), 'Helvetica-Bold'),
         ('ROWBACKGROUNDS', (0, 1), (-1, -1), [rl_colors.HexColor('#f5f5f5'), rl_colors.white]),
@@ -210,7 +210,7 @@ def generate_pdf_report(kpi_rev, kpi_qty, kpi_cust, kpi_skus,
         ]
         rfm_table = Table(rfm_data, colWidths=[4*cm, 3*cm, 4*cm, 3*cm, 4*cm])
         rfm_table.setStyle(TableStyle([
-            ('BACKGROUND', (0, 0), (-1, 0), rl_colors.HexColor('#00ADB5')),
+            ('BACKGROUND', (0, 0), (-1, 0), rl_colors.HexColor('#8CC0EB')),
             ('TEXTCOLOR', (0, 0), (-1, 0), rl_colors.white),
             ('FONTNAME', (0, 0), (-1, 0), 'Helvetica-Bold'),
             ('ROWBACKGROUNDS', (0, 1), (-1, -1), [rl_colors.HexColor('#f5f5f5'), rl_colors.white]),
@@ -233,7 +233,7 @@ def generate_pdf_report(kpi_rev, kpi_qty, kpi_cust, kpi_skus,
         ]
         abc_table = Table(abc_data, colWidths=[4*cm, 5*cm, 7*cm])
         abc_table.setStyle(TableStyle([
-            ('BACKGROUND', (0, 0), (-1, 0), rl_colors.HexColor('#222831')),
+            ('BACKGROUND', (0, 0), (-1, 0), rl_colors.HexColor('#FFFFFF')),
             ('TEXTCOLOR', (0, 0), (-1, 0), rl_colors.white),
             ('FONTNAME', (0, 0), (-1, 0), 'Helvetica-Bold'),
             ('ROWBACKGROUNDS', (0, 1), (-1, -1), [rl_colors.HexColor('#f5f5f5'), rl_colors.white]),
@@ -277,24 +277,24 @@ st.set_page_config(
 )
 
 # Theme Variables using requested palette
-theme = 'dark'
-bg_gradient = "linear-gradient(135deg, #222831 0%, #1A1F26 100%)"
-text_primary = "#EEEEEE"
-text_secondary = "#EEEEEE"
-text_muted = "#00ADB5"
-sidebar_bg = "rgba(34, 40, 49, 0.95)"
-border_color = "rgba(57, 62, 70, 0.8)"
-card_bg = "rgba(57, 62, 70, 0.4)"
-card_hover_border = "#00ADB5"
-header_bg = "linear-gradient(90deg, rgba(34, 40, 49, 0.8) 0%, rgba(57, 62, 70, 0.6) 100%)"
-tab_bg = "rgba(57, 62, 70, 0.5)"
-tab_active = "rgba(0, 173, 181, 0.2)"
-scroll_track = "#222831"
-scroll_thumb = "#393E46"
-scroll_thumb_hover = "#00ADB5"
-plot_bg = "#222831"
-plot_face = "rgba(57, 62, 70, 0.2)"
-grid_color = "rgba(238, 238, 238, 0.1)"
+theme = 'light'
+bg_gradient = "linear-gradient(135deg, #FFF9D2 0%, #FFEBCC 100%)"
+text_primary = "#1E293B"
+text_secondary = "#334155"
+text_muted = "#8CC0EB"
+sidebar_bg = "rgba(255, 249, 210, 0.95)"
+border_color = "rgba(140, 192, 235, 0.3)"
+card_bg = "rgba(255, 255, 255, 0.6)"
+card_hover_border = "#8CC0EB"
+header_bg = "linear-gradient(90deg, rgba(191, 221, 240, 0.8) 0%, rgba(255, 235, 204, 0.6) 100%)"
+tab_bg = "rgba(255, 255, 255, 0.5)"
+tab_active = "rgba(140, 192, 235, 0.3)"
+scroll_track = "#FFF9D2"
+scroll_thumb = "#BFDDF0"
+scroll_thumb_hover = "#8CC0EB"
+plot_bg = "#FFFFFF"
+plot_face = "rgba(191, 221, 240, 0.2)"
+grid_color = "rgba(0, 0, 0, 0.05)"
 
 # Custom Premium CSS
 st.markdown(f"""
@@ -354,7 +354,7 @@ st.markdown(f"""
     }}
     .kpi-subtext {{
         font-size: 0.73rem;
-        color: #00ADB5;
+        color: #8CC0EB;
         margin-top: 6px;
         font-weight: 500;
         display: flex;
@@ -401,7 +401,7 @@ st.markdown(f"""
     .stTabs [aria-selected="true"] {{
         background-color: {tab_active} !important;
         border-color: rgba(59, 130, 246, 0.5) !important;
-        color: #00ADB5 !important;
+        color: #8CC0EB !important;
     }}
     
     /* Scrollbars customization */
@@ -516,7 +516,7 @@ with st.spinner("📊 Analyzing structural indexes and temporal features..."):
 st.sidebar.markdown(f"""
 <div style='text-align: center; padding: 10px; margin-bottom: 1.5rem;'>
     <h2 style='color: {text_primary}; font-weight: 700; margin: 0; font-size: 1.4rem;'>🧭 CONTROL PANELS</h2>
-    <span style='color: #00ADB5; font-size: 0.8rem; font-weight: 500;'>SYSTEM CONFIGURATIONS</span>
+    <span style='color: #8CC0EB; font-size: 0.8rem; font-weight: 500;'>SYSTEM CONFIGURATIONS</span>
 </div>
 """, unsafe_allow_html=True)
 
@@ -756,14 +756,14 @@ if isinstance(date_range, tuple) and len(date_range) == 2:
 
         def get_diff_html(current, past, label):
             if past == 0:
-                return f"<span style='color: #a1a1aa;'>-- vs {label}</span>"
+                return f"<span style='color: #475569;'>-- vs {label}</span>"
             diff = ((current - past) / past) * 100
             if diff > 0:
-                return f"<span style='color: #4ade80;'>▲ +{diff:.1f}%</span> <span style='color: #a1a1aa;'>vs {label}</span>"
+                return f"<span style='color: #4ade80;'>▲ +{diff:.1f}%</span> <span style='color: #475569;'>vs {label}</span>"
             elif diff < 0:
-                return f"<span style='color: #f87171;'>▼ {diff:.1f}%</span> <span style='color: #a1a1aa;'>vs {label}</span>"
+                return f"<span style='color: #f87171;'>▼ {diff:.1f}%</span> <span style='color: #475569;'>vs {label}</span>"
             else:
-                return f"<span style='color: #a1a1aa;'>±0.0% vs {label}</span>"
+                return f"<span style='color: #475569;'>±0.0% vs {label}</span>"
 
         diff_rev  = get_diff_html(kpi_revenue,   past_revenue,   period_label)
         diff_qty  = get_diff_html(kpi_quantity,   past_quantity,  period_label)
@@ -771,16 +771,16 @@ if isinstance(date_range, tuple) and len(date_range) == 2:
         diff_skus = get_diff_html(kpi_skus,       past_skus,      period_label)
     else:
         # Previous period is before the dataset starts — no comparison available
-        no_data_msg = f"<span style='color: #a1a1aa;'>No data before {data_min_date.strftime('%d %b %Y')}</span>"
+        no_data_msg = f"<span style='color: #475569;'>No data before {data_min_date.strftime('%d %b %Y')}</span>"
         diff_rev  = no_data_msg
         diff_qty  = no_data_msg
         diff_cust = no_data_msg
         diff_skus = no_data_msg
 else:
-    diff_rev  = "<span style='color: #a1a1aa;'>-- vs previous period</span>"
-    diff_qty  = "<span style='color: #a1a1aa;'>-- vs previous period</span>"
-    diff_cust = "<span style='color: #a1a1aa;'>-- vs previous period</span>"
-    diff_skus = "<span style='color: #a1a1aa;'>-- vs previous period</span>"
+    diff_rev  = "<span style='color: #475569;'>-- vs previous period</span>"
+    diff_qty  = "<span style='color: #475569;'>-- vs previous period</span>"
+    diff_cust = "<span style='color: #475569;'>-- vs previous period</span>"
+    diff_skus = "<span style='color: #475569;'>-- vs previous period</span>"
 
 
 # ----------------------------------------------------
@@ -790,7 +790,7 @@ else:
 st.markdown(f"""
 <div class='dashboard-header'>
     <div style='display: flex; align-items: center; gap: 15px;'>
-        <div style='background: linear-gradient(135deg, #00ADB5, #00ADB5); width: 50px; height: 50px; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 24px; box-shadow: 0 4px 15px rgba(59, 130, 246, 0.4);'>📈</div>
+        <div style='background: linear-gradient(135deg, #8CC0EB, #8CC0EB); width: 50px; height: 50px; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 24px; box-shadow: 0 4px 15px rgba(59, 130, 246, 0.4);'>📈</div>
         <div>
             <h1 style='color: {text_primary}; font-weight: 700; margin: 0; font-size: 1.85rem; letter-spacing: -0.01em;'>Billing & Transaction Analytics</h1>
             <p style='color: {text_muted}; margin: 2px 0 0 0; font-size: 0.9rem; font-weight: 500;'>Exploratory Data Analysis Dashboard • Real-time Transaction Intelligence System</p>
@@ -808,7 +808,7 @@ st.markdown(f"""
         <div class='kpi-subtext'>
             {diff_rev}
         </div>
-        <div class='kpi-glow' style='background: #00ADB5;'></div>
+        <div class='kpi-glow' style='background: #8CC0EB;'></div>
     </div>
     <div class='kpi-card'>
         <div class='kpi-title'>Total Quantity Sold</div>
@@ -816,7 +816,7 @@ st.markdown(f"""
         <div class='kpi-subtext'>
             {diff_qty}
         </div>
-        <div class='kpi-glow' style='background: #00ADB5;'></div>
+        <div class='kpi-glow' style='background: #8CC0EB;'></div>
     </div>
     <div class='kpi-card'>
         <div class='kpi-title'>Active SKU Catalog</div>
@@ -824,7 +824,7 @@ st.markdown(f"""
         <div class='kpi-subtext'>
             {diff_skus}
         </div>
-        <div class='kpi-glow' style='background: #00ADB5;'></div>
+        <div class='kpi-glow' style='background: #8CC0EB;'></div>
     </div>
     <div class='kpi-card'>
         <div class='kpi-title'>Active Customer Base</div>
@@ -832,7 +832,7 @@ st.markdown(f"""
         <div class='kpi-subtext'>
             {diff_cust}
         </div>
-        <div class='kpi-glow' style='background: #00ADB5;'></div>
+        <div class='kpi-glow' style='background: #8CC0EB;'></div>
     </div>
 </div>
 """, unsafe_allow_html=True)
@@ -876,10 +876,10 @@ with tab1:
                 chart_data['Year'] = chart_data['Billing_Date'].dt.year.astype(str)
                 chart_data['DayOfYear'] = chart_data['Billing_Date'].dt.dayofyear
                 fig = px.line(chart_data, x='DayOfYear', y='Revenue', color='Year', title=f"Revenue by {grouping} (YoY)")
-                fig.update_layout(paper_bgcolor='rgba(0,0,0,0)', plot_bgcolor='rgba(0,0,0,0)', font_color='#EEEEEE')
+                fig.update_layout(paper_bgcolor='rgba(0,0,0,0)', plot_bgcolor='rgba(0,0,0,0)', font_color=text_primary)
                 st.plotly_chart(fig, use_container_width=True)
             else:
-                st.area_chart(chart_data.set_index(x_col)[['Revenue']], color="#00ADB5", use_container_width=True)
+                st.area_chart(chart_data.set_index(x_col)[['Revenue']], color="#8CC0EB", use_container_width=True)
         else:
             st.info("No matching transaction history in the selected timeline window.")
             
@@ -893,7 +893,7 @@ with tab1:
         st.bar_chart(
             weekend_rev.set_index('DayType')['Revenue'], 
             horizontal=True, 
-            color="#00ADB5", 
+            color="#8CC0EB", 
             use_container_width=True
         )
         
@@ -904,7 +904,7 @@ with tab1:
             <div style='background: {tab_bg}; border: 1px solid {border_color}; border-radius: 12px; padding: 12px 16px; margin-bottom: 8px;'>
                 <div style='display: flex; justify-content: space-between;'>
                     <span style='font-weight: 700; color: {text_primary};'>SKU: {row['SKU']}</span>
-                    <span style='color: #00ADB5; font-weight: 600;'>{format_inr(row['Total_Revenue'])}</span>
+                    <span style='color: #8CC0EB; font-weight: 600;'>{format_inr(row['Total_Revenue'])}</span>
                 </div>
                 <div style='display: flex; justify-content: space-between; font-size: 0.75rem; color: {text_muted}; margin-top: 4px;'>
                     <span>Qty: {int(row['Total_Quantity']):,} units</span>
@@ -963,7 +963,7 @@ with tab2:
         # Total Quantity by Weekday
         st.bar_chart(
             weekday_agg.set_index('Weekday')['Billing_Quantity'],
-            color="#00ADB5",
+            color="#8CC0EB",
             use_container_width=True
         )
         
@@ -972,7 +972,7 @@ with tab2:
         # Total Quantity by Month Name
         st.bar_chart(
             month_agg.set_index('Month_Name')['Billing_Quantity'],
-            color="#00ADB5",
+            color="#8CC0EB",
             use_container_width=True
         )
 
@@ -987,7 +987,7 @@ with tab3:
         top10_revenue = sku_agg.sort_values(by='Total_Revenue', ascending=False).head(10)
         st.bar_chart(
             top10_revenue.set_index('SKU')['Total_Revenue'],
-            color="#00ADB5",
+            color="#8CC0EB",
             use_container_width=True
         )
         
@@ -996,7 +996,7 @@ with tab3:
         top10_quantity = sku_agg.sort_values(by='Total_Quantity', ascending=False).head(10)
         st.bar_chart(
             top10_quantity.set_index('SKU')['Total_Quantity'],
-            color="#00ADB5",
+            color="#8CC0EB",
             use_container_width=True
         )
 
@@ -1035,14 +1035,14 @@ with tab4:
             seg_counts.columns = ['Segment', 'Count']
             fig_pie = px.pie(seg_counts, values='Count', names='Segment', title="Segment Distribution", hole=0.4, 
                              color_discrete_sequence=px.colors.sequential.Teal)
-            fig_pie.update_layout(paper_bgcolor='rgba(0,0,0,0)', font_color='#EEEEEE')
+            fig_pie.update_layout(paper_bgcolor='rgba(0,0,0,0)', font_color=text_primary)
             st.plotly_chart(fig_pie, use_container_width=True)
             
         # Treemap
         with col2:
             fig_tree = px.treemap(seg_counts, path=['Segment'], values='Count', title="Segment Treemap",
                                   color='Count', color_continuous_scale='Teal')
-            fig_tree.update_layout(paper_bgcolor='rgba(0,0,0,0)', font_color='#EEEEEE')
+            fig_tree.update_layout(paper_bgcolor='rgba(0,0,0,0)', font_color=text_primary)
             st.plotly_chart(fig_tree, use_container_width=True)
             
         col3, col4 = st.columns([1, 1])
@@ -1051,7 +1051,7 @@ with tab4:
             seg_rev = customer_agg.groupby('Segment')['Total_Revenue'].sum().reset_index()
             fig_bar = px.bar(seg_rev, x='Segment', y='Total_Revenue', title="Revenue by Segment", color='Segment',
                              color_discrete_sequence=px.colors.sequential.Teal)
-            fig_bar.update_layout(paper_bgcolor='rgba(0,0,0,0)', plot_bgcolor='rgba(0,0,0,0)', font_color='#EEEEEE')
+            fig_bar.update_layout(paper_bgcolor='rgba(0,0,0,0)', plot_bgcolor='rgba(0,0,0,0)', font_color=text_primary)
             st.plotly_chart(fig_bar, use_container_width=True)
             
         # Segment Table
@@ -1091,7 +1091,7 @@ with tab5:
             x=top_abc['SKU'].astype(str),
             y=top_abc['Total_Revenue'],
             name='Revenue',
-            marker_color=top_abc['ABC_Class'].map({'A': '#00ADB5', 'B': '#F6C90E', 'C': '#F87171'}),
+            marker_color=top_abc['ABC_Class'].map({'A': '#8CC0EB', 'B': '#F6C90E', 'C': '#F87171'}),
             hovertemplate='<b>%{x}</b><br>Revenue: ₹%{y:,.0f}<extra></extra>'
         ))
         # Line: cumulative %
@@ -1100,12 +1100,12 @@ with tab5:
             y=top_abc['Cum_Pct'],
             name='Cumulative %',
             yaxis='y2',
-            line=dict(color='#EEEEEE', width=2, dash='dot'),
+            line=dict(color=text_primary, width=2, dash='dot'),
             hovertemplate='%{y:.1f}%<extra></extra>'
         ))
-        fig_pareto.add_hline(y=70, line_dash='dash', line_color='#00ADB5',
+        fig_pareto.add_hline(y=70, line_dash='dash', line_color='#8CC0EB',
                              annotation_text='70% — Class A cutoff', yref='y2',
-                             annotation_font_color='#00ADB5')
+                             annotation_font_color='#8CC0EB')
         fig_pareto.add_hline(y=90, line_dash='dash', line_color='#F6C90E',
                              annotation_text='90% — Class B cutoff', yref='y2',
                              annotation_font_color='#F6C90E')
@@ -1141,7 +1141,7 @@ with tab5:
             st.markdown(f"<h4 style='color: {text_primary};'>🏷️ Class Distribution</h4>", unsafe_allow_html=True)
             fig_abc_pie = px.pie(abc_summary, values='SKU_Count', names='ABC_Class',
                                  color='ABC_Class',
-                                 color_discrete_map={'A': '#00ADB5', 'B': '#F6C90E', 'C': '#F87171'},
+                                 color_discrete_map={'A': '#8CC0EB', 'B': '#F6C90E', 'C': '#F87171'},
                                  hole=0.45, title='SKUs by ABC Class')
             fig_abc_pie.update_layout(paper_bgcolor='rgba(0,0,0,0)', font_color=text_primary)
             st.plotly_chart(fig_abc_pie, use_container_width=True)
