@@ -14,7 +14,8 @@ from reportlab.lib.pagesizes import A4
 from reportlab.lib import colors as rl_colors
 from reportlab.lib.styles import getSampleStyleSheet, ParagraphStyle
 from reportlab.lib.units import cm
-from reportlab.platypus import SimpleDocTemplate, Paragraph, Spacer, Table, TableStyle, HRFlowable
+from reportlab.platypus import SimpleDocTemplate, Paragraph, Spacer, Table, TableStyle, HRFlowable, Image
+import io
 from reportlab.lib.enums import TA_CENTER, TA_LEFT
 
 # ----------------------------------------------------
@@ -118,7 +119,7 @@ def compute_market_basket(df, top_n=30):
 # ─────────────────────────────────────────────────────────────
 def generate_pdf_report(kpi_rev, kpi_qty, kpi_cust, kpi_skus,
                          top_skus_df, top_cust_df, rfm_summary_df,
-                         abc_summary_df, date_range):
+                         abc_summary_df, date_range, chart_images=None):
     """Generates an executive PDF report using reportlab."""
     buffer = io.BytesIO()
     doc = SimpleDocTemplate(buffer, pagesize=A4,
@@ -242,6 +243,14 @@ def generate_pdf_report(kpi_rev, kpi_qty, kpi_cust, kpi_skus,
             ('PADDING', (0, 0), (-1, -1), 5),
         ]))
         story.append(abc_table)
+
+    
+    if chart_images:
+        story.append(Paragraph('Visual Analytics', styles['Heading2']))
+        for img_bytes in chart_images:
+            img = Image(io.BytesIO(img_bytes), width=15*cm, height=7.5*cm)
+            story.append(img)
+            story.append(Spacer(1, 0.5*cm))
 
     doc.build(story)
     buffer.seek(0)
@@ -531,6 +540,7 @@ if 'timeline_window' not in st.session_state:
 selected_dates = st.sidebar.date_input(
     "Timeline Window",
     value=st.session_state.timeline_window,
+    key="w_timeline",
     label_visibility="collapsed"
 )
 
@@ -549,7 +559,7 @@ date_range = st.session_state.timeline_window
 # 2. Weekday/Weekend Filter
 st.sidebar.markdown("<h4 style='color: {text_secondary}; font-size: 0.95rem; font-weight: 600; margin-top: 1.5rem; margin-bottom: 5px;'>⏳ Temporal Filter</h4>", unsafe_allow_html=True)
 day_filter = st.sidebar.selectbox(
-    "Filter by Days",
+    "Filter by Days", key="w_day",
     options=["All Business Days", "Weekdays Only", "Weekends Only"],
     label_visibility="collapsed"
 )
@@ -559,14 +569,14 @@ st.sidebar.markdown("<h4 style='color: {text_secondary}; font-size: 0.95rem; fon
 # Fetch Top 50 SKU IDs to keep dropdown extremely responsive
 top_50_skus = cached_sku.sort_values(by='Total_Revenue', ascending=False).head(50)['SKU'].tolist()
 selected_skus = st.sidebar.multiselect(
-    "Target Top SKUs",
+    "Target Top SKUs", key="w_sku",
     options=top_50_skus,
     help="Select one or multiple SKUs from the top 50 revenue-generating products."
 )
 
 # 4. Custom exact SKU search
 search_sku = st.sidebar.text_input(
-    "Exact SKU Identifier Search",
+    "Exact SKU Identifier Search", key="w_search",
     value="",
     placeholder="e.g. GC1010",
     help="Input an exact product SKU ID (case sensitive) to isolate its analytics."
@@ -577,7 +587,7 @@ st.sidebar.markdown("<h4 style='color: {text_secondary}; font-size: 0.95rem; fon
 min_price = float(df_raw['Price'].min())
 max_price = float(df_raw['Price'].max())
 price_range = st.sidebar.slider(
-    "Unit Price",
+    "Unit Price", key="w_price",
     min_value=min_price,
     max_value=max_price,
     value=(min_price, max_price),
@@ -589,7 +599,7 @@ st.sidebar.markdown("<h4 style='color: {text_secondary}; font-size: 0.95rem; fon
 min_qty = int(df_raw['Billing_Quantity'].min())
 max_qty = int(df_raw['Billing_Quantity'].max())
 qty_range = st.sidebar.slider(
-    "Billing Quantity",
+    "Billing Quantity", key="w_qty",
     min_value=min_qty,
     max_value=max_qty,
     value=(min_qty, max_qty),
@@ -601,21 +611,30 @@ qty_range = st.sidebar.slider(
 # Advanced Filters Additions
 st.sidebar.markdown("<h4 style='color: {text_secondary}; font-size: 0.95rem; font-weight: 600; margin-top: 1.5rem; margin-bottom: 5px;'>🎯 Customer Segments</h4>", unsafe_allow_html=True)
 available_segments = ['Champions', 'Loyal Customers', 'Big Spenders', 'At Risk', 'Lost Customers']
-selected_segments = st.sidebar.multiselect("Filter by Segment", options=available_segments)
-
-st.sidebar.markdown("<h4 style='color: {text_secondary}; font-size: 0.95rem; font-weight: 600; margin-top: 1.5rem; margin-bottom: 5px;'>💰 Rev Threshold / Tx (₹)</h4>", unsafe_allow_html=True)
-rev_threshold = st.sidebar.slider("Min Revenue", min_value=0, max_value=int(df_raw['Revenue'].max()), value=0, step=100)
+selected_segments = st.sidebar.multiselect("Filter by Segment", options=available_segments, key="w_seg")
 
 st.sidebar.markdown("<h4 style='color: {text_secondary}; font-size: 0.95rem; font-weight: 600; margin-top: 1.5rem; margin-bottom: 5px;'>📅 Quarter</h4>", unsafe_allow_html=True)
-selected_quarters = st.sidebar.multiselect("Filter by Quarter", options=[1, 2, 3, 4], format_func=lambda x: f"Q{x}")
+selected_quarters = st.sidebar.multiselect("Filter by Quarter", options=[1, 2, 3, 4], format_func=lambda x: f"Q{x}", key="w_qtr")
 
 st.sidebar.markdown("<h4 style='color: {text_secondary}; font-size: 0.95rem; font-weight: 600; margin-top: 1.5rem; margin-bottom: 5px;'>📈 Chart Grouping</h4>", unsafe_allow_html=True)
-grouping = st.sidebar.selectbox("Group By", options=["Day", "Week", "Month", "Quarter"])
-yoy_comparison = st.sidebar.checkbox("Year-over-Year comparison", value=False)
+grouping = st.sidebar.selectbox("Group By", options=["Day", "Week", "Month", "Quarter"], key="w_group")
+yoy_comparison = st.sidebar.checkbox("Year-over-Year comparison", value=False, key="w_yoy")
 
 # Clear Button in Sidebar
-if st.sidebar.button("🔄 Reset Global Filters", use_container_width=True):
-    st.rerun()
+def reset_filters():
+    st.session_state.w_day = "All Business Days"
+    st.session_state.w_sku = []
+    st.session_state.w_search = ""
+    st.session_state.w_price = (min_price, max_price)
+    st.session_state.w_qty = (min_qty, max_qty)
+    st.session_state.w_seg = []
+    st.session_state.w_qtr = []
+    st.session_state.w_group = "Day"
+    st.session_state.w_yoy = False
+    st.session_state.w_timeline = (min_date, max_date)
+    st.session_state.timeline_window = (min_date, max_date)
+
+st.sidebar.button("🔄 Reset Global Filters", use_container_width=True, on_click=reset_filters)
 
 # ----------------------------------------------------
 # 4. SLICING & DICING PROCESSOR
@@ -662,10 +681,6 @@ if selected_segments:
     # We must compute segments globally first, then filter txs
     valid_customers = cached_cust[cached_cust['Segment'].isin(selected_segments)]['Customer_ID']
     df_filtered = df_filtered[df_filtered['Customer_ID'].isin(valid_customers)]
-
-if rev_threshold > 0:
-    is_filtered = True
-    df_filtered = df_filtered[df_filtered['Revenue'] >= rev_threshold]
 
 if selected_quarters:
     is_filtered = True
@@ -786,6 +801,11 @@ else:
 # ----------------------------------------------------
 # 5. DASHBOARD MAIN INTERFACE RENDERER
 # ----------------------------------------------------
+# Global dict to store figures for PDF
+if 'pdf_figs' not in st.session_state:
+    st.session_state.pdf_figs = {}
+pdf_figs = {}
+
 # Render Title Block
 st.markdown(f"""
 <div class='dashboard-header'>
@@ -878,8 +898,12 @@ with tab1:
                 fig = px.line(chart_data, x='DayOfYear', y='Revenue', color='Year', title=f"Revenue by {grouping} (YoY)")
                 fig.update_layout(paper_bgcolor='rgba(0,0,0,0)', plot_bgcolor='rgba(0,0,0,0)', font_color=text_primary)
                 st.plotly_chart(fig, use_container_width=True)
+                pdf_figs['main'] = fig
             else:
-                st.area_chart(chart_data.set_index(x_col)[['Revenue']], color="#8CC0EB", use_container_width=True)
+                fig = px.area(chart_data, x=x_col, y='Revenue', color_discrete_sequence=["#8CC0EB"])
+                fig.update_layout(paper_bgcolor='rgba(0,0,0,0)', plot_bgcolor='rgba(0,0,0,0)', font_color=text_primary, margin=dict(l=0, r=0, t=30, b=0))
+                st.plotly_chart(fig, use_container_width=True)
+                pdf_figs['main'] = fig
         else:
             st.info("No matching transaction history in the selected timeline window.")
             
@@ -1037,6 +1061,7 @@ with tab4:
                              color_discrete_sequence=px.colors.sequential.Teal)
             fig_pie.update_layout(paper_bgcolor='rgba(0,0,0,0)', font_color=text_primary)
             st.plotly_chart(fig_pie, use_container_width=True)
+            pdf_figs['rfm_pie'] = fig_pie
             
         # Treemap
         with col2:
@@ -1119,6 +1144,7 @@ with tab5:
             font_color=text_primary, legend=dict(orientation='h', y=1.08)
         )
         st.plotly_chart(fig_pareto, use_container_width=True)
+        pdf_figs['pareto'] = fig_pareto
 
         # ── ABC Class Summary ──
         col1, col2 = st.columns([1, 1])
@@ -1145,6 +1171,7 @@ with tab5:
                                  hole=0.45, title='SKUs by ABC Class')
             fig_abc_pie.update_layout(paper_bgcolor='rgba(0,0,0,0)', font_color=text_primary)
             st.plotly_chart(fig_abc_pie, use_container_width=True)
+            pdf_figs['abc_pie'] = fig_abc_pie
 
         # ── SKU table filterable by class ──
         st.markdown(f"<h4 style='color: {text_primary}; margin-top: 10px;'>🗂️ Full SKU Classification Table</h4>", unsafe_allow_html=True)
@@ -1312,6 +1339,15 @@ if st.sidebar.button("📥 Download PDF Report", use_container_width=True, type=
 
         dr = (pd.Timestamp(date_range[0]), pd.Timestamp(date_range[1])) if isinstance(date_range, tuple) else None
 
+        # Generate chart images using Kaleido
+        chart_images = []
+        for name, f in pdf_figs.items():
+            try:
+                img_bytes = f.to_image(format="png", width=800, height=400, scale=1.5)
+                chart_images.append(img_bytes)
+            except Exception as e:
+                pass # Skip if kaleido fails
+
         pdf_buffer = generate_pdf_report(
             kpi_rev=format_inr(kpi_revenue),
             kpi_qty=kpi_quantity,
@@ -1321,7 +1357,8 @@ if st.sidebar.button("📥 Download PDF Report", use_container_width=True, type=
             top_cust_df=top_cust_export,
             rfm_summary_df=rfm_export,
             abc_summary_df=abc_export,
-            date_range=dr
+            date_range=dr,
+            chart_images=chart_images
         )
 
     st.sidebar.download_button(
